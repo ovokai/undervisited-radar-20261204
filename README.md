@@ -1,8 +1,8 @@
 # Undervisited Radar: Rank the Next Roblox Breakout
 
-[![Competition](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4.svg)](https://make.fun/bounty/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
-[![Rank](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/ovokai/undervisited-radar-20261204/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
-[![Reward](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/ovokai/undervisited-radar-20261204/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
+[![make.fun · u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4.svg)](https://make.fun/bounty/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
+[![rank](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/ovokai/undervisited-radar-20261204/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/leaderboard)
+[![reward](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/ovokai/undervisited-radar-20261204/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
 
 A [make.fun](https://make.fun/bounty/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4) program/v1 entry (Python 3.13, pure standard library).
 
@@ -17,15 +17,16 @@ under-25,000-visit games most likely to pass 100,000 visits within the next
 
 1. **Sustained growth, not spikes.** Each eligible game is scored by a
    logistic model fitted on the kit's 12 practice snapshots. The key signal
-   is the log-slope of daily visits split into halves over the nonzero
-   days, taking the smaller half-slope — a game must be rising in both
-   halves. A one-day spike that fades (flat base + terminal jump) gets a
-   huge whole-window slope but a flat or negative half-slope, so it is
-   discounted, as are launch ramps that flatten after a few days.
+   is the log-slope of daily visits measured separately over the first and
+   second halves of its nonzero days, taking the smaller half-slope — a game
+   must be rising in both halves. A one-day spike that fades (flat base +
+   terminal jump) gets a huge whole-window slope but a flat or negative
+   half-slope, so it is discounted, as are launch ramps that flatten after
+   a few days.
 2. **Spike-free projection.** The projected level comes from a fit on the
    first 11 days only, so a terminal spike cannot inflate it; the model
    compares 30 days at that level against the visits still needed to
-   reach 100,000. Favorites share and session length (winsorized) add a
+   reach 100,000. Favorites share and session length (capped) add a
    staying-power hint.
 3. **Week context.** Platform drift of established games, the count of
    strong-looking games, and the 90th-percentile slope shift the
@@ -49,6 +50,7 @@ under-25,000-visit games most likely to pass 100,000 visits within the next
 | p03  | 0.765 pass | | p08 | 0.870 pass | | p12 | 1.000 pass |
 | p04  | 0.601 pass | | | | | | |
 
-10 of 13 public examples pass (practice mean 0.63 in-sample, 0.60
-leave-one-snapshot-out). Runs are deterministic (byte-identical outputs
-across runs) and take ~50 ms per snapshot, far under the 2-second cap.
+10 of 13 public examples pass (9 of 12 practice snapshots at the 0.4 bar;
+leave-one-snapshot-out mean score 0.60). Runs are deterministic
+(byte-identical outputs across runs) and take ~50 ms per snapshot, far
+under the 2-second cap.
